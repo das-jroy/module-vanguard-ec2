@@ -1,0 +1,65 @@
+name: Publish Module
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish-module:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+          role-session-name: publish-module-ec2
+
+      - name: Extract version from tag
+        id: version
+        run: echo "version=${GITHUB_REF#refs/tags/v}" >> $GITHUB_OUTPUT
+
+      - name: Publish Module to InfraWeave
+        uses: dasdigitalplatform/infraweave-actions/publish-module@v1
+        with:
+          module-path: ./src
+          module-version: ${{ steps.version.outputs.version }}
+          module-manifest: ./module.yaml
+          aws-region: us-east-1
+
+      - name: Create GitHub Release
+        uses: actions/create-release@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: ${{ github.ref }}
+          release_name: Release ${{ steps.version.outputs.version }}
+          body: |
+            AWS EC2 Terraform Module Release ${{ steps.version.outputs.version }}
+            
+            ## Changes
+            - See commit history for detailed changes
+            
+            ## Usage
+            ```hcl
+            module "ec2" {
+              source  = "github.com/your-org/module-ec2//src"
+              version = "${{ steps.version.outputs.version }}"
+              
+              name        = "my-instance"
+              environment = "dev"
+              ami_id      = "ami-xxxxxxxxx"
+              vpc_name    = "my-vpc"
+            }
+            ```
+          draft: false
+          prerelease: false

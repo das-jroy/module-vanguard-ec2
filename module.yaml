@@ -1,0 +1,74 @@
+apiVersion: infraweave.io/v1
+kind: Module
+metadata:
+  name: ec2
+spec:
+  moduleName: Ec2
+  reference: https://github.com/your-org/module-ec2/tree/main/src
+  description: |
+    AWS EC2 Terraform module with enterprise security and compliance features.
+    
+    This module provides:
+    - VPC discovery and intelligent subnet selection
+    - Environment-based scaling (dev/staging/prod)
+    - Comprehensive security with IAM roles and security groups
+    - EBS encryption with KMS
+    - CloudWatch monitoring and alarms
+    - InfraWeave platform integration
+    - CIS-AWS-2.0 and NIST-800-53 compliance
+  
+  examples:
+    - name: basic
+      variables:
+        name: "my-ec2-instance"
+        environment: "dev"
+        ami_id: "ami-0abcdef1234567890"
+        vpc_name: "my-vpc"
+        enable_ssh: true
+        ssh_cidr_blocks: ["10.0.0.0/8"]
+      description: |
+        # Basic EC2 Instance
+        
+        This example creates a basic EC2 instance in a development environment with SSH access enabled.
+        The instance will use environment-specific defaults for sizing and monitoring.
+
+    - name: production
+      variables:
+        name: "prod-web-server"
+        environment: "prod"
+        ami_id: "ami-0abcdef1234567890"
+        vpc_name: "production-vpc"
+        instance_type: "m5.large"
+        root_volume_size: 100
+        enable_cloudwatch_alarms: true
+        alarm_sns_topic_arn: "arn:aws:sns:us-east-1:123456789012:alerts"
+        ebs_volumes:
+          - device_name: "/dev/sdf"
+            volume_type: "gp3"
+            volume_size: 500
+            delete_on_termination: false
+        tags:
+          Application: "WebServer"
+          Team: "Infrastructure"
+      description: |
+        # Production Web Server
+        
+        This example creates a production-ready EC2 instance with additional monitoring,
+        larger storage, and additional EBS volumes for application data.
+
+    - name: with-custom-security
+      variables:
+        name: "secure-instance"
+        environment: "prod"
+        ami_id: "ami-0abcdef1234567890"
+        vpc_name: "secure-vpc"
+        create_security_group: false
+        security_group_ids: ["sg-0123456789abcdef0"]
+        create_iam_role: false
+        iam_instance_profile: "custom-ec2-profile"
+        enable_ebs_encryption: true
+      description: |
+        # Custom Security Configuration
+        
+        This example shows how to use existing security groups and IAM roles
+        while still maintaining EBS encryption and other security features.
