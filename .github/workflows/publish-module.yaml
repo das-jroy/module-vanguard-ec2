@@ -22,7 +22,7 @@ jobs:
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: us-east-1
-          role-session-name: publish-module-ec2
+          role-session-name: publish-module-vanguard-ec2
 
       - name: Extract version from tag
         id: version
@@ -44,7 +44,7 @@ jobs:
           tag_name: ${{ github.ref }}
           release_name: Release ${{ steps.version.outputs.version }}
           body: |
-            AWS EC2 Terraform Module Release ${{ steps.version.outputs.version }}
+            Vanguard AWS EC2 Terraform Module Release ${{ steps.version.outputs.version }}
             
             ## Changes
             - See commit history for detailed changes
@@ -52,7 +52,7 @@ jobs:
             ## Usage
             ```hcl
             module "ec2" {
-              source  = "github.com/your-org/module-ec2//src"
+              source  = "github.com/your-org/module-vanguard-ec2//src"
               version = "${{ steps.version.outputs.version }}"
               
               name        = "my-instance"

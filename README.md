@@ -1,7 +1,7 @@
-# AWS EC2 Terraform Module
+# Vanguard AWS EC2 Terraform Module
 
-[![Test Module](https://github.com/your-org/module-ec2/actions/workflows/test.yaml/badge.svg)](https://github.com/your-org/module-ec2/actions/workflows/test.yaml)
-[![Publish Module](https://github.com/your-org/module-ec2/actions/workflows/publish-module.yaml/badge.svg)](https://github.com/your-org/module-ec2/actions/workflows/publish-module.yaml)
+[![Test Module](https://github.com/your-org/module-vanguard-ec2/actions/workflows/test.yaml/badge.svg)](https://github.com/your-org/module-vanguard-ec2/actions/workflows/test.yaml)
+[![Publish Module](https://github.com/your-org/module-vanguard-ec2/actions/workflows/publish-module.yaml/badge.svg)](https://github.com/your-org/module-vanguard-ec2/actions/workflows/publish-module.yaml)
 
 Enterprise-grade AWS EC2 Terraform module with comprehensive security, monitoring, and InfraWeave platform integration.
 
@@ -19,7 +19,7 @@ Enterprise-grade AWS EC2 Terraform module with comprehensive security, monitorin
 
 ```hcl
 module "my_ec2" {
-  source = "github.com/your-org/module-ec2//src"
+  source = "github.com/your-org/module-vanguard-ec2//src"
 
   name        = "my-instance"
   environment = "dev"
@@ -53,7 +53,7 @@ The module automatically applies environment-specific defaults:
 ### Basic Development Instance
 ```hcl
 module "dev_instance" {
-  source = "github.com/your-org/module-ec2//src"
+  source = "github.com/your-org/module-vanguard-ec2//src"
 
   name        = "dev-web-server"
   environment = "dev"
@@ -73,7 +73,7 @@ module "dev_instance" {
 ### Production Instance with Additional Storage
 ```hcl
 module "prod_instance" {
-  source = "github.com/your-org/module-ec2//src"
+  source = "github.com/your-org/module-vanguard-ec2//src"
 
   name        = "prod-web-server"
   environment = "prod"
@@ -109,7 +109,7 @@ module "prod_instance" {
 ### Custom Security Configuration
 ```hcl
 module "secure_instance" {
-  source = "github.com/your-org/module-ec2//src"
+  source = "github.com/your-org/module-vanguard-ec2//src"
 
   name        = "secure-instance"
   environment = "prod"
